@@ -12,22 +12,22 @@ The app uses the current Windows sign-in for directory and file access. It does 
 
 ## Active Directory tab
 
-- Domain and forest overview
-- User, group, and computer inventory
-- Disabled and locked user lists
-- Search users, groups, and computers by name or account
-- Inspect a user and list recursive group members
-- Export the current AD results to CSV
+- Domain and forest overview; user, group, computer, and OU inventories
+- Disabled and locked users, expired passwords and accounts, and accounts whose passwords never expire
+- Inactive user and computer reports with an adjustable age threshold (1–3,650 days; default 90)
+- Search users, groups, and computers by name or account; search OUs by name
+- Inspect users and groups, and list recursive group membership
+- Export the current AD result set to CSV
 
 AD actions require the Windows PowerShell `ActiveDirectory` module. The status card reports whether it is available. Access follows the signed-in account's directory permissions.
 
 ## Explorer Permissions tab
 
-Choose a folder, optionally include subfolders, and scan its NTFS access control entries. The results include the resolved Windows account or group name, a common permission label (such as **Modify** or **Full Control**), the underlying rights, Allow/Deny, and inheritance details. Export the complete result set to CSV; the table shows up to 5,000 rows at once.
+Choose a folder and scan its NTFS access control entries. Options include subfolders and files, filtering by identity/path/permission, and showing explicit entries only. Results include the resolved account or group, a common permission label (such as **Modify** or **Full Control**), raw rights, Allow/Deny, inheritance, owner, and whether inheritance is blocked. You can open folders, reveal files in Explorer, copy paths, and export the currently visible result set to CSV. The table shows up to 5,000 rows at once.
 
-Folder scans can take time on large trees and only include folders the signed-in account can enumerate. The CSV lists ACL entries as configured; it does not calculate effective access through nested groups, share permissions, or deny/allow precedence.
+Scans can take time on large trees. Results are limited to items the signed-in account can enumerate and read ACLs for. The CSV lists configured ACL entries; it does not calculate effective access through nested groups, SMB share permissions, or Allow/Deny precedence.
 
 ## Interface
 
-The app includes separate AD and Explorer tabs, a shared activity/output pane, CSV export buttons, and a light/dark theme toggle. All built-in directory and permission actions are read-only.
+The app includes separate AD and Explorer tabs, a shared activity log, result counts, CSV export buttons, and a light/dark theme toggle. All built-in directory and permission actions are read-only.
 
